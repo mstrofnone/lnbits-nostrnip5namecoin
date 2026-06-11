@@ -1,0 +1,25 @@
+{
+  "id": "nostrnip5namecoin",
+  "version": "0.1.0",
+  "name": "Nostr NIP-05 (Namecoin)",
+  "repo": "https://github.com/mstrofnone/lnbits-nostrnip5namecoin",
+  "short_description": "Sell NIP-05 identities on Namecoin (.bit) names — no DNS, no CA.",
+  "description": "",
+  "tile": "/nostrnip5namecoin/static/image/nostrnip5namecoin.png",
+  "min_lnbits_version": "1.0.0",
+  "contributors": [
+    {
+      "name": "mstrofnone",
+      "uri": "https://github.com/mstrofnone",
+      "role": "Author"
+    }
+  ],
+  "images": [],
+  "description_md": "https://raw.githubusercontent.com/mstrofnone/lnbits-nostrnip5namecoin/main/description.md",
+  "terms_and_conditions_md": "https://raw.githubusercontent.com/mstrofnone/lnbits-nostrnip5namecoin/main/toc.md",
+  "license": "MIT",
+  "paid_features": "",
+  "tags": ["Nostr", "Namecoin"],
+  "donate": "",
+  "hidden": false
+}

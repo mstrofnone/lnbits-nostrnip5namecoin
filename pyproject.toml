@@ -1,0 +1,43 @@
+[project]
+name = "nostrnip5namecoin"
+version = "0.1.0"
+requires-python = ">=3.10,<3.13"
+description = "Sell NIP-05 identities on Namecoin (.bit) names"
+authors = [{ name = "mstrofnone" }]
+urls = { Homepage = "https://github.com/mstrofnone/lnbits-nostrnip5namecoin", Repository = "https://github.com/mstrofnone/lnbits-nostrnip5namecoin" }
+dependencies = ["lnbits>=1.4"]
+
+[tool.poetry]
+package-mode = false
+
+[tool.mypy]
+plugins = "pydantic.mypy"
+
+[[tool.mypy.overrides]]
+module = ["lnbits.*"]
+ignore_missing_imports = "True"
+
+# NOTE: pytest config is in `tests/pytest.ini` so that running `pytest` from
+# the repo root finds the test suite without auto-importing the extension's
+# package `__init__.py` (which requires LNbits/FastAPI). Invoke with:
+#     pytest tests/
+# or simply `make test`.
+
+[tool.black]
+line-length = 88
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "A", "C", "N", "UP", "RUF", "B"]
+ignore = ["C901", "RUF012", "RUF043"]
+fixable = ["ALL"]
+unfixable = []
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.lint.pep8-naming]
+classmethod-decorators = ["root_validator"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]

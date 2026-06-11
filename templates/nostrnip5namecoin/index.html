@@ -1,0 +1,66 @@
+{% extends "base.html" %} {% from "macros.jinja" import window_vars with context %}
+{% block scripts %} {{ window_vars(user) }}
+<script src="{{ static_url_for('nostrnip5namecoin/static', path='js/index.js') }}"></script>
+{% endblock %} {% block page %}
+<div class="row q-col-gutter-md">
+  <div class="col-12 col-md-8 col-lg-7 q-gutter-y-md">
+    <q-card>
+      <q-card-section>
+        <q-btn unelevated color="primary" @click="openNameDialog">New Namecoin name</q-btn>
+        <q-btn flat color="primary" :to="''" @click="loadNames">Refresh</q-btn>
+      </q-card-section>
+      <q-separator />
+      <q-card-section>
+        <q-table
+          dense flat
+          :rows="names"
+          :columns="namesColumns"
+          row-key="id"
+          :pagination="{ rowsPerPage: 10 }">
+          <template v-slot:body-cell-actions="props">
+            <q-td :props="props">
+              <q-btn flat dense color="primary" :href="`/nostrnip5namecoin/name/${props.row.id}`" label="Open" />
+            </q-td>
+          </template>
+        </q-table>
+      </q-card-section>
+    </q-card>
+  </div>
+  <div class="col-12 col-md-4 col-lg-5 q-gutter-y-md">
+    <q-card>
+      <q-card-section>
+        <h6 class="text-subtitle1 q-my-none">Namecoin RPC</h6>
+      </q-card-section>
+      <q-separator />
+      <q-card-section>
+        <q-input filled dense v-model="settings.rpc_url" label="RPC URL" class="q-mb-sm" />
+        <q-input filled dense v-model="settings.rpc_user" label="RPC user" class="q-mb-sm" />
+        <q-input filled dense v-model="settings.rpc_password" label="RPC password" type="password" class="q-mb-sm" />
+        <q-input filled dense v-model="settings.rpc_wallet" label="Wallet name (optional)" class="q-mb-sm" />
+        <q-toggle v-model="settings.auto_publish" label="Auto-publish below max fee" class="q-mb-sm" />
+        <q-input filled dense v-model.number="settings.auto_publish_max_fee_sats" label="Max auto-publish fee (sats)" class="q-mb-sm" />
+        <q-input filled dense v-model.number="settings.publish_batch_seconds" label="Batch window (s)" class="q-mb-sm" />
+        <q-btn unelevated color="primary" @click="saveSettings">Save</q-btn>
+      </q-card-section>
+    </q-card>
+  </div>
+</div>
+
+<q-dialog v-model="nameDialog.show">
+  <q-card style="min-width: 360px">
+    <q-card-section>
+      <h6 class="text-subtitle1 q-my-none">Register Namecoin name</h6>
+    </q-card-section>
+    <q-card-section>
+      <q-select filled dense v-model="nameDialog.data.wallet_id" :options="g.user.walletOptions" label="Wallet" emit-value map-options class="q-mb-sm" />
+      <q-input filled dense v-model="nameDialog.data.basename" label="Basename (e.g. testls -> testls.bit)" class="q-mb-sm" />
+      <q-input filled dense v-model="nameDialog.data.currency" label="Currency (e.g. USD or sats)" class="q-mb-sm" />
+      <q-input filled dense type="number" v-model.number="nameDialog.data.cost" label="Cost per year" class="q-mb-sm" />
+    </q-card-section>
+    <q-card-actions align="right">
+      <q-btn flat label="Cancel" v-close-popup />
+      <q-btn unelevated color="primary" label="Create" @click="createName" v-close-popup />
+    </q-card-actions>
+  </q-card>
+</q-dialog>
+{% endblock %}
